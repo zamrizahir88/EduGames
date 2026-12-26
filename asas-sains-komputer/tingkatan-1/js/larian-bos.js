@@ -68,7 +68,11 @@ function peluru(A,S,b,p,d){
 
 /* ---------- lukis ---------- */
 // roda pasar malam di belakang arena: sebahagian menyala setiap kali Raja kena pijak
-function belakang(){const A=L(),b=A.S.bos;b.latar==='kem'?kem(A,A.g,b):b.latar==='dapur'?dapur(A,A.g,b):roda(A,A.g,b)}
+function belakang(){const A=L(),b=A.S.bos;b.latar==='kem'?kem(A,A.g,b):b.latar==='dapur'?dapur(A,A.g,b):b.latar==='studio'?skrin(A,A.g,b):roda(A,A.g,b)}
+// skrin gergasi: tiga petak terbuka setiap kali Raja kena, sampai seluruh game nampak
+function skrin(A,g,b){const x=(b.a+10)*T,n=b.ks.length,w=11*T,h=6.2*T,X=x-w/2,Y=LANTAI-h-40;g.save();g.globalAlpha=.6;A.kotak(x-w*.32,LANTAI-60,26,64,2,'#24346f');A.kotak(x+w*.32-26,LANTAI-60,26,64,2,'#24346f');A.kotak(X-14,Y-14,w+28,h+28,20,'#2c3f8f');
+ g.beginPath();g.rect(X,Y,w,h);g.clip();g.fillStyle='#3f86c0';g.fillRect(X,Y,w,h);g.fillStyle='#2c7a6a';g.beginPath();g.ellipse(X+w*.25,Y+h,w*.3,h*.42,0,0,7);g.ellipse(X+w*.8,Y+h,w*.32,h*.3,0,0,7);g.fill();g.fillStyle='#4fa85a';g.fillRect(X,Y+h*.84,w,h*.16);g.fillStyle='#e0b030';for(let i=0;i<4;i++){g.beginPath();g.arc(X+w*(.4+i*.09),Y+h*.42+(calm?0:Math.sin(A.S.t*3+i)*4),10,0,7);g.fill()}A.kotak(X+w*.16,Y+h*.66,44,48,14,'#17113b');A.kotak(X+w*.16+6,Y+h*.66+8,32,18,7,'#7dfbe6');
+ const cw=w/n,ch=h/3;for(let i=0;i<n*3;i++){const c=i%n,r=i/n|0;if((c*2+r)%n<b.i)continue;g.globalAlpha=1;g.fillStyle=(c+r)%2?'#141f4e':'#101a40';g.fillRect(X+c*cw,Y+r*ch,cw+.6,ch+.6);g.globalAlpha=.35;for(let j=0;j<3;j++)A.kotak(X+c*cw+16+(j%2)*12,Y+r*ch+22+j*20,[52,34,44][(j+c)%3],7,3,['#ff6272','#ffc928','#38d39f','#5b8cff'][(i+j)%4])}g.restore()}
 // ketuhar gergasi: api makin besar dan lampu tombol menyala setiap kali Raja kena
 function dapur(A,g,b){const x=(b.a+10)*T,n=b.ks.length,w=9*T,h=6*T,y=LANTAI-h;g.save();g.globalAlpha=.5;A.kotak(x-50,-200,100,y+210,8,'#5a2410');A.kotak(x-w/2,y,w,h,[90,90,8,8],'#8a3a16');A.kotak(x-w/2+34,y+70,w-68,h-120,[60,60,14,14],'#1c0906');
  if(b.i){g.globalAlpha=.2+b.i*.05;A.kotak(x-w/2+44,y+80,w-88,h-140,[54,54,10,10],'#ff8a2b');g.globalAlpha=.6;for(let i=0;i<8;i++){const X=x-w/2+70+i*(w-140)/7,H=24+b.i*18+(calm?0:Math.sin(A.S.t*7+i*2)*9);g.fillStyle=i%2?'#ffe27a':'#ffb02e';g.beginPath();g.moveTo(X-18,LANTAI-58);g.quadraticCurveTo(X-16,LANTAI-58-H*.6,X,LANTAI-58-H);g.quadraticCurveTo(X+18,LANTAI-58-H*.6,X+18,LANTAI-58);g.fill()}}
