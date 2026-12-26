@@ -4,14 +4,14 @@ const lesson=(id,d)=>LESSONS[id]=d;
 // semua pelajaran satu bab ikut turutan, cabaran di hujung
 const babIds=b=>Object.keys(LESSONS).filter(k=>k.match(/\d/)[0]===String(b));
 // kuiz cabaran: n soalan campuran, setiap khemah mesti ada, elak soalan sama
-function campur(b,n=15){const ids=babIds(b).filter(k=>k[0]!=='C'),one=id=>{const q=mix(LESSONS[id].quiz())[0];q.les=id;return q},out=ids.map(one);let g=[];while(out.length<n){if(!g.length)g=mix(ids);const id=g.pop();let q,c=0;do q=one(id);while(++c<20&&out.some(x=>x.t===q.t));out.push(q)}return mix(out)}
+function campur(b,n=15){const ids=babIds(b).filter(k=>k[0]!=='C'),one=id=>{const q=mix(LESSONS[id].quiz())[0];q.les=id;return q},out=ids.map(one);let g=[];while(out.length<n){if(!g.length)g=mix(ids);const id=g.pop();let q,c=0;do q=one(id);while(++c<20&&out.some(x=>x.t+x.h===q.t+q.h));out.push(q)}return mix(out)}
 const bin=(n,l=1)=>n.toString(2).padStart(l,'0');
 const vals=l=>Array.from({length:l},(_,i)=>2**(l-1-i));
 const parts=n=>vals(12).filter(v=>n&v);
 const working=n=>`${parts(n).join(' + ')} = <b>${n}</b>`;
 const fmt=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'\u00a0');
 const b2=s=>`<b>${s}</b><sub>2</sub>`;
-const some=(pool,n)=>mix(pool).slice(0,n).map(f=>f());
+const some=(a,n)=>{const o=[];for(const f of mix(a).slice(0,n)){let q,c=0;do q=f();while(++c<20&&o.some(x=>x.t+x.h===q.t+q.h));o.push(q)}return o};
 const talk=t=>`<div class="talk">${kelip()}<div class="cakap"><div class="bubble">${t}</div><div class="balas" aria-live="polite"></div></div></div>`;
 // balasan duduk di bawah soalan. Soalan dalam .bubble tak pernah diganti
 function balas(t,c=''){const e=$('.balas',main);e.innerHTML=t;e.className='balas '+c;return e}
@@ -80,7 +80,7 @@ function type(o){const a=String(o.a);return{...o,h:(o.h||'')+`<form class="row">
 function bulbQ(o){return{...o,h:bulbs(o.vs,0)+CHK,w:sub=>{wireBulbs(()=>{});$('#chk').onclick=()=>sub(lit()===o.a,lit())}}}
 /* seret jubin ke kotak berlabel (juga untuk susun ikut urutan) */
 function place(o){const T=mix([...o.a,...(o.extra||[])]).map(String),st=o.a.map(()=>null),txt=T.some(x=>x.length>6);
- return{...o,h:(o.h||'')+`<div class="slots wide ${txt?'txt':''}">${o.slots.map((x,i)=>`<div class="slotbox"><span>${x}</span><button class="slot" data-i="${i}" aria-label="Kotak ${i+1}"></button></div>`).join('')}</div><div class="tray ${txt?'txt':'mid'}"></div>${CHK}`,
+ return{...o,h:(o.h||'')+`<div class="slots wide ${txt?'txt':''} ${o.slots.length>4&&o.slots.some(x=>x.length>6)?'lbr':''}">${o.slots.map((x,i)=>`<div class="slotbox"><span>${x}</span><button class="slot" data-i="${i}" aria-label="Kotak ${i+1}"></button></div>`).join('')}</div><div class="tray ${txt?'txt':'mid'}"></div>${CHK}`,
  w:sub=>{const draw=()=>{$('.tray',main).innerHTML=T.map((x,i)=>st.includes(i)?'':`<button class="tile" data-t="${i}">${x}</button>`).join('');$$('.slot',main).forEach((e,i)=>{e.classList.remove('wrong');e.innerHTML=st[i]===null?'':T[st[i]];e.classList.toggle('full',st[i]!==null)});dnd((t,i)=>{st[i]=t===null?null:+t;draw()})};draw();
   $('#chk').onclick=()=>{if(st.includes(null))return sub(null,'Ada kotak kosong lagi. Isi semua dulu.');const bad=st.map((x,i)=>T[x]!==String(o.a[i]));$$('.slot',main).forEach((e,i)=>e.classList.toggle('wrong',bad[i]));sub(!bad.includes(true),st.map(x=>T[x]))}},
  reveal:()=>$$('.slot',main).forEach((e,i)=>{e.innerHTML=o.a[i];e.className='slot full right'})}}

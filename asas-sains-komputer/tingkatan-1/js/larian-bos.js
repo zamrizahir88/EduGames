@@ -68,7 +68,11 @@ function peluru(A,S,b,p,d){
 
 /* ---------- lukis ---------- */
 // roda pasar malam di belakang arena: sebahagian menyala setiap kali Raja kena pijak
-function belakang(){const A=L(),b=A.S.bos;b.latar==='kem'?kem(A,A.g,b):roda(A,A.g,b)}
+function belakang(){const A=L(),b=A.S.bos;b.latar==='kem'?kem(A,A.g,b):b.latar==='dapur'?dapur(A,A.g,b):roda(A,A.g,b)}
+// ketuhar gergasi: api makin besar dan lampu tombol menyala setiap kali Raja kena
+function dapur(A,g,b){const x=(b.a+10)*T,n=b.ks.length,w=9*T,h=6*T,y=LANTAI-h;g.save();g.globalAlpha=.5;A.kotak(x-50,-200,100,y+210,8,'#5a2410');A.kotak(x-w/2,y,w,h,[90,90,8,8],'#8a3a16');A.kotak(x-w/2+34,y+70,w-68,h-120,[60,60,14,14],'#1c0906');
+ if(b.i){g.globalAlpha=.2+b.i*.05;A.kotak(x-w/2+44,y+80,w-88,h-140,[54,54,10,10],'#ff8a2b');g.globalAlpha=.6;for(let i=0;i<8;i++){const X=x-w/2+70+i*(w-140)/7,H=24+b.i*18+(calm?0:Math.sin(A.S.t*7+i*2)*9);g.fillStyle=i%2?'#ffe27a':'#ffb02e';g.beginPath();g.moveTo(X-18,LANTAI-58);g.quadraticCurveTo(X-16,LANTAI-58-H*.6,X,LANTAI-58-H);g.quadraticCurveTo(X+18,LANTAI-58-H*.6,X+18,LANTAI-58);g.fill()}}
+ for(let i=0;i<n;i++){const X=x+(i-(n-1)/2)*66,y1=i<b.i;if(y1){g.globalAlpha=.3;g.fillStyle='#ffc928';g.beginPath();g.arc(X,y+38,28,0,7);g.fill()}g.globalAlpha=.7;g.fillStyle=y1?'#ffc928':'#3a140a';g.beginPath();g.arc(X,y+38,14,0,7);g.fill()}g.restore()}
 // kem hutan: pondok penyiasat, tingkap dan tali lampu menyala sedikit demi sedikit
 function kem(A,g,b){const x=(b.a+9.4)*T,w=8.4*T,h=4.2*T,n=b.ks.length*2,on=b.i*2;g.save();g.globalAlpha=.5;
  for(let i=0;i<7;i++)A.kotak(x-w/2,LANTAI-(i+1)*h/7,w,h/7-2,6,i%2?'#4a2c18':'#553420');g.fillStyle=on?'#8a2636':'#4a1c30';g.beginPath();g.moveTo(x-w/2-36,LANTAI-h);g.lineTo(x,LANTAI-h-2.6*T);g.lineTo(x+w/2+36,LANTAI-h);g.fill();
