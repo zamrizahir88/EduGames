@@ -1,0 +1,79 @@
+:root{--ink:#2a1f55;--soft:#6a5f93;--sky:#2c2263;--lamp:#ffc928;--red:#d93a4c;--green:#0d7f5f;--mint:#d6f5e8;--pink:#ffe1e4;--lilac:#ece8ff;--paper:#fff;--night:#17113b;--tail:#ffc928}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;background:#1b1448}
+body{margin:0;min-height:100vh;color:var(--ink);font:500 18px/1.45 Grandstander,"Comic Sans MS","Trebuchet MS",sans-serif}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:4px solid #1b8cff;outline-offset:3px}
+sub{font-size:.55em;line-height:0}
+#scene{position:fixed;inset:0;z-index:-2}#scene svg{width:100%;height:100%;display:block}
+#flies,#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#flies{z-index:0}#fx{z-index:70}
+section{position:relative;z-index:1}
+.iris{position:fixed;inset:0;z-index:90;background:var(--night)}
+.btn{border:0;border-radius:18px 24px 16px 26px;background:var(--ink);color:#fff;font-weight:700;padding:12px 24px 10px;min-height:50px;box-shadow:0 5px 0 #0003;transition:transform .12s,box-shadow .12s}
+.btn:hover:not(:disabled){transform:rotate(-1.5deg) scale(1.03)}
+.btn:active:not(:disabled){transform:translateY(5px);box-shadow:0 0 0 #0003}
+.btn.alt{background:var(--lilac);color:var(--ink)}.btn.go{background:var(--lamp);color:var(--ink)}
+.btn:disabled{background:#e6e3ee;color:#777090;cursor:default;box-shadow:none}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.small{color:var(--soft);font-size:16px}
+
+/* bar atas */
+#hud{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;gap:10px;padding:8px max(12px,calc(50% - 536px));background:var(--night);color:#fff}
+#hud button{border:0;background:#ffffff1f;color:#fff;border-radius:14px 18px 13px 17px;min-height:44px;min-width:44px;padding:6px 12px 3px;font-weight:700;display:flex;align-items:center;gap:7px}
+#hud button:hover{background:#ffffff38}
+#hud svg.i{width:24px;height:24px;flex:none;margin-top:-3px}
+.who{min-width:0}.who .kelip{width:34px;flex:none;margin:-6px 0 0}
+.who span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pts{margin-left:auto;display:flex;align-items:center;gap:7px;background:var(--lamp);color:var(--ink);border-radius:20px 15px 22px 14px;padding:7px 15px 3px 11px;font-weight:900;font-size:21px;white-space:nowrap}
+#pts small{font-size:15px;font-weight:700}
+#hud [aria-pressed=false]{color:#a79cd0}#hud .no{display:none}#hud [aria-pressed=false] .no{display:block}
+#cl{color:#8ee6c0;display:flex}#cl[data-s=gagal],#cl[data-s=luar]{color:#ffb35c}#cl[data-s=simpan],#cl[data-s=tunggu]{color:#cfc4ff}
+#pts.bump{animation:bump .4s}
+.plus{position:fixed;z-index:80;pointer-events:none;font-weight:900;font-size:30px;color:var(--ink);background:var(--lamp);border-radius:50%;padding:12px 13px 6px;box-shadow:0 0 26px #ffc928}
+
+/* Robo-Kelip dalam game */
+.kelip{width:104px;flex:none;display:block}.kelip .robo{width:100%;height:auto}
+.kelip.yay{animation:hop .5s 2}.kelip.oops{animation:shake .4s}
+
+/* log masuk */
+#login{min-height:100vh;display:grid;place-items:center;padding:104px 14px 60px}
+.card{width:min(580px,100%);background:var(--paper);border-radius:34px 24px 38px 22px;padding:26px clamp(18px,5vw,36px) 28px;box-shadow:0 14px 0 #0003}
+.card>.kelip{width:132px;margin:-104px auto 0}
+.card h1{font-weight:900;font-size:clamp(34px,9vw,52px);line-height:1;margin:6px 0 8px;transform:rotate(-2deg)}
+.card p{margin:0 0 16px}
+.card label,.card legend{font-weight:700;padding:0;display:block}
+#nm{width:100%;border:3px solid var(--ink);border-radius:18px 14px 20px 12px;font-weight:700;font-size:24px;padding:12px 16px 7px;margin:4px 0 4px;background:#fff}
+fieldset{border:0;padding:0;margin:14px 0 20px}
+.lamps{display:flex;gap:12px;margin-top:6px}
+.lamps label{position:relative;cursor:pointer}
+.lamps input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.lamps i{display:block;width:52px;height:52px;border-radius:50% 46% 52% 48%;background:var(--c);border:4px solid #fff;box-shadow:0 0 0 3px #d5cfe8;transition:transform .15s}
+.lamps input:checked+i{box-shadow:0 0 0 4px var(--ink),0 0 26px var(--c);transform:scale(1.1) rotate(-6deg)}
+.lamps input:focus-visible+i{outline:4px solid #1b8cff;outline-offset:6px}
+.saved{margin-top:24px}.saved h2{font-size:19px;margin:0 0 8px}
+.saved button{border:0;width:100%;display:flex;align-items:center;gap:10px;background:var(--lilac);border-radius:18px 14px 20px 13px;padding:8px 16px 5px 10px;margin-bottom:8px;min-height:52px;font-weight:700;text-align:left}
+.saved button:hover{background:#dcd5ff}.saved .kelip{width:34px;margin:0}.saved b{margin-left:auto;white-space:nowrap}
+.saved span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.err{color:#b01f32;font-weight:700;min-height:1.4em;font-size:16px}
+
+#toast{position:fixed;left:50%;bottom:22px;z-index:60;translate:-50% 0;background:#fff;border-radius:22px 28px 20px 26px;padding:10px 22px 8px 12px;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 24px);box-shadow:0 8px 0 #0003;animation:rise .35s}
+#toast .kelip{width:50px}
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 3.4s ease-in-out infinite alternate}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin 26s linear infinite}
+.steam{animation:steam 2.4s infinite}.steam.d2{animation-delay:-1.2s}
+.bobb{animation:bob 2.2s ease-in-out infinite}.bobb.d2{animation-delay:-.7s}.bobb.d3{animation-delay:-1.4s}
+.stir{transform-box:fill-box;transform-origin:50% 0;animation:sway 1s ease-in-out infinite alternate}
+.tw{animation:blink 2.6s infinite}.tw:nth-child(3n){animation-delay:-1s}.tw:nth-child(3n+1){animation-delay:-1.9s}
+
+@keyframes blink{50%{opacity:.35}}@keyframes glow{50%{opacity:.08;transform:scale(1.35)}}
+@keyframes bob{50%{transform:translateY(-6px)}}@keyframes flap{to{transform:scaleX(.55) rotate(6deg)}}
+@keyframes lid{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+@keyframes hop{50%{transform:translateY(-18px) rotate(8deg)}}@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@keyframes pop{0%{scale:.3}70%{scale:1.15}}@keyframes bump{40%{transform:scale(1.22) rotate(-4deg)}}
+@keyframes march{to{stroke-dashoffset:-30}}@keyframes flame{to{transform:scale(1.12,1.25) skewX(5deg)}}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes steam{0%{opacity:0;transform:translateY(8px)}40%{opacity:.8}100%{opacity:0;transform:translateY(-22px)}}
+@keyframes rise{from{transform:translateY(40px);opacity:0}}
+@media(max-width:480px){#hud button .t,#pts small{display:none}#hud{gap:7px;padding-inline:9px}#hud button{padding-inline:9px}#hud .who{font-size:15px;gap:4px;line-height:1.05}#hud .who span{white-space:normal;overflow-wrap:anywhere;text-align:left;text-overflow:clip}.who .kelip{width:28px}.btn{padding:11px 16px 9px}#pts{font-size:19px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}

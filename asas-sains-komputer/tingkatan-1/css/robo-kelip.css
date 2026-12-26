@@ -1,0 +1,47 @@
+/* Robo-Kelip: warna LED dan pergerakan */
+.robo{display:block;overflow:visible}
+.robo .led{fill:var(--tail)}.robo .halo{fill:var(--tail);opacity:.75;transform-origin:42px 180px;animation:r-glow 1.8s infinite}
+.robo .cl{fill:#463a80}.robo .cl.on{fill:var(--lamp);stroke:#fff3bd;stroke-width:2}
+.robo .bip{fill:#ff6272;animation:r-bip 1.4s infinite}
+.robo .fx{display:none;fill:#7df0ff}.robo .ln{fill:none;stroke:#7df0ff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.robo .eyes{transform-origin:116px 75px;animation:r-blink 3.8s infinite}
+.robo .f-n{display:block}
+.robo[data-pose=win] .f-n,.robo[data-pose=jump] .f-n,.robo[data-pose=hurt] .f-n{display:none}
+.robo[data-pose=win] .f-h,.robo[data-pose=jump] .f-o,.robo[data-pose=hurt] .f-x{display:block}
+.robo[data-pose=hurt] .fx{fill:#ff8f9b}.robo[data-pose=hurt] .ln{stroke:#ff8f9b}
+.robo .stars{display:none}.robo[data-pose=hurt] .stars{display:block;transform-origin:102px 25px;animation:r-dizzy .7s linear infinite alternate}
+.robo .rk{transform-origin:104px 218px;animation:r-idle 2.4s ease-in-out infinite}
+.robo .legF{transform-origin:118px 176px}.robo .legB{transform-origin:88px 176px}
+.robo .armF{transform-origin:139px 134px;transform:rotate(-14deg);transition:transform .25s}.robo .armB{transform-origin:80px 134px;transform:rotate(16deg)}
+.robo .wF{transform-origin:86px 138px;transition:transform .25s}.robo .wB{transform-origin:86px 134px;transition:transform .25s}
+.robo .p-wing{transform-origin:86px 138px;animation:r-flap 1.2s ease-in-out infinite alternate}
+.robo .scarf{transform-origin:82px 128px;animation:r-scarf .8s ease-in-out infinite alternate}
+.robo .ant{transform-origin:66px 46px;animation:r-scarf 1.6s ease-in-out infinite alternate}
+.robo[data-pose=run] .rk{animation:r-run .36s ease-in-out infinite alternate}
+.robo[data-pose=run] .legF{animation:r-swing .36s ease-in-out infinite alternate}.robo[data-pose=run] .legB{animation:r-swing .36s ease-in-out infinite alternate-reverse}
+.robo[data-pose=run] .armF{animation:r-swing .36s ease-in-out infinite alternate-reverse}.robo[data-pose=run] .armB{animation:r-swing .36s ease-in-out infinite alternate}
+.robo[data-pose=run] .scarf{animation-duration:.18s}
+.robo[data-pose=jump] .rk{animation:none;transform:rotate(-5deg)}
+.robo[data-pose=jump] .legF{transform:rotate(-48deg)}.robo[data-pose=jump] .legB{transform:rotate(38deg)}
+.robo[data-pose=jump] .armF{transform:rotate(-145deg)}.robo[data-pose=jump] .armB{transform:rotate(50deg)}
+.robo[data-pose=jump] .wF{transform:rotate(-28deg)}
+.robo[data-pose=glide] .rk{animation:r-glide 1.6s ease-in-out infinite alternate}
+.robo[data-pose=glide] .legF{transform:rotate(36deg)}.robo[data-pose=glide] .legB{transform:rotate(48deg)}
+.robo[data-pose=glide] .armF{transform:rotate(-82deg)}.robo[data-pose=glide] .armB{transform:rotate(70deg)}
+.robo[data-pose=glide] .wF{transform:rotate(18deg) scale(1.28)}.robo[data-pose=glide] .wB{transform:rotate(-4deg) scale(1.32)}
+.robo[data-pose=glide] .p-wing{animation-duration:.14s}.robo[data-pose=glide] .wire{stroke:#e0480c}
+.robo[data-pose=hurt] .rk{animation:r-hurt .16s linear infinite alternate}.robo[data-pose=hurt] .legF{transform:rotate(-30deg)}.robo[data-pose=hurt] .armF{transform:rotate(-110deg)}.robo[data-pose=hurt] .armB{transform:rotate(80deg)}
+.robo[data-pose=hurt] .led{fill:#8b84a8}.robo[data-pose=hurt] .halo{opacity:0;animation:none}
+.robo[data-pose=win] .rk{animation:r-win .42s ease-out infinite alternate}.robo[data-pose=win] .armF{transform:rotate(-158deg)}.robo[data-pose=win] .armB{transform:rotate(150deg)}
+.robo[data-pose=plug] .rk{animation:none}.robo[data-pose=plug] .armF{transform:rotate(-90deg)}
+.robo.hot :is(.p-face,.p-chest,.p-tail,.p-ant,.p-wing,.p-usb){opacity:.22}
+.robo.hot .pick{opacity:1!important;filter:drop-shadow(0 0 7px #fff)}
+@keyframes r-glow{50%{opacity:1;transform:scale(1.12)}}@keyframes r-bip{50%{fill:#ffd0d5}}
+@keyframes r-blink{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
+@keyframes r-idle{50%{transform:scale(1.012,.978)}}
+@keyframes r-flap{from{transform:rotate(-4deg)}to{transform:rotate(7deg)}}@keyframes r-scarf{from{transform:rotate(-6deg)}to{transform:rotate(8deg)}}
+@keyframes r-run{from{transform:rotate(7deg)}to{transform:translateY(-9px) rotate(7deg)}}@keyframes r-swing{from{transform:rotate(-46deg)}to{transform:rotate(46deg)}}
+@keyframes r-glide{from{transform:rotate(14deg) translateY(-3px)}to{transform:rotate(9deg) translateY(7px)}}
+@keyframes r-hurt{from{transform:rotate(-13deg) translateX(-3px)}to{transform:rotate(-9deg) translateX(3px)}}@keyframes r-dizzy{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+@keyframes r-win{from{transform:scale(1.05,.93)}to{transform:translateY(-26px) scale(.98,1.03)}}
+@media(prefers-reduced-motion:reduce){.robo,.robo *{animation:none!important;transition:none!important}}
