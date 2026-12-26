@@ -14,19 +14,19 @@ let view='';
 const AKSI='aksiA'; // Larian Neon. Tukar ke 'aksiB' untuk Larian Pasar Malam
 let sentuh=false;Muzik.volume=.45;
 function rentak(id){if(!id||!sentuh||db.music===false)return Muzik.stop();Muzik.play(id,suasana)}
-const suasana=()=>view==='lari'?rentak(Larian.lagu()):view==='lesson'?rentak(D?.boss&&$('#board')&&qi<qs.length?AKSI:'belajar'):rentak('peta');
+const suasana=()=>view==='lari'?rentak(Larian.lagu()):view==='ujian'?rentak(Ujian.lagu()):view==='lesson'?rentak(D?.boss&&$('#board')&&qi<qs.length?AKSI:'belajar'):rentak('peta');
 addEventListener('click',()=>{if(!sentuh){sentuh=true;if(!Muzik.now)suasana()}});
 let px=innerWidth/2,py=innerHeight/2;addEventListener('pointerdown',e=>{px=e.clientX;py=e.clientY},true);
-const PAGE={depan:'depan',login:'login',dunia:'map',laluan:'map',lesson:'lesson',lari:'lari'},CIRCUIT=`<svg><defs><pattern id="ct" width="360" height="360" patternUnits="userSpaceOnUse"><g fill="none" stroke="#2a2066" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M0 120h60l40 40v40M180 0v70l50 50h130M180 360v-60l-50-50M360 250h-90l-30 30v40M0 250h40"/></g><g fill="#2a2066"><circle cx="100" cy="206" r="8"/><circle cx="126" cy="246" r="8"/><circle cx="240" cy="326" r="8"/><circle cx="46" cy="250" r="8"/></g></pattern></defs><rect width="100%" height="100%" fill="#130e38"/><rect width="100%" height="100%" fill="url(#ct)"/></svg>`;
-const DRAW={depan:depanView,login(){padam=null;loginView();if(Awan.web&&!Awan.ready)ambil()},dunia:Peta.dunia,laluan:()=>Peta.laluan(+location.hash.slice(4)),lesson(){const id=location.hash.slice(1);Peta.at(id.match(/\d/)[0],id);openLesson(id)},lari(){const id=location.hash.slice(6);Peta.at(id.match(/\d/)[0],id);Larian.buka(id)}};
+const PAGE={depan:'depan',login:'login',dunia:'map',laluan:'map',lesson:'lesson',lari:'lari',ujian:'ujian'},CIRCUIT=`<svg><defs><pattern id="ct" width="360" height="360" patternUnits="userSpaceOnUse"><g fill="none" stroke="#2a2066" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M0 120h60l40 40v40M180 0v70l50 50h130M180 360v-60l-50-50M360 250h-90l-30 30v40M0 250h40"/></g><g fill="#2a2066"><circle cx="100" cy="206" r="8"/><circle cx="126" cy="246" r="8"/><circle cx="240" cy="326" r="8"/><circle cx="46" cy="250" r="8"/></g></pattern></defs><rect width="100%" height="100%" fill="#130e38"/><rect width="100%" height="100%" fill="url(#ct)"/></svg>`;
+const DRAW={depan:depanView,login(){padam=null;loginView();if(Awan.web&&!Awan.ready)ambil()},dunia:Peta.dunia,laluan:()=>Peta.laluan(+location.hash.slice(4)),lesson(){const id=location.hash.slice(1);Peta.at(id.match(/\d/)[0],id);openLesson(id)},lari(){const id=location.hash.slice(6);Peta.at(id.match(/\d/)[0],id);Larian.buka(id)},ujian:Ujian.buka};
 let giliran=0;
 function show(v){const no=++giliran;
- const swap=()=>{if(no!==giliran)return;Larian.tutup();view=v;$('#toast')?.remove();Object.values(PAGE).forEach(x=>$('#'+x).hidden=x!==PAGE[v]);document.body.dataset.v=v;drawHud();if(v==='depan'||v==='login'||v==='lari')$('#hud').hidden=true;$('#scene').innerHTML=SCENES[v==='lesson'?'lesson'+(location.hash.match(/\d/)[0]).replace('2',''):v]||CIRCUIT;scrollTo(0,0);DRAW[v]();suasana()};
+ const swap=()=>{if(no!==giliran)return;Larian.tutup();Ujian.tutup();view=v;$('#toast')?.remove();Object.values(PAGE).forEach(x=>$('#'+x).hidden=x!==PAGE[v]);document.body.dataset.v=v;drawHud();if(v==='depan'||v==='login'||v==='lari')$('#hud').hidden=true;$('#scene').innerHTML=SCENES[v==='lesson'?'lesson'+(location.hash.match(/\d/)[0]).replace('2',''):v]||CIRCUIT;scrollTo(0,0);DRAW[v]();suasana()};
  $('.iris')?.remove();
  if(!view||calm)return swap();
  const o=document.createElement('div');o.className='iris';document.body.append(o);
  o.animate([{clipPath:`circle(0 at ${px}px ${py}px)`},{clipPath:`circle(150% at ${px}px ${py}px)`}],{duration:420,easing:'ease-in',fill:'forwards'}).onfinish=()=>{swap();o.animate([{opacity:1},{opacity:0}],{duration:380,fill:'forwards'}).onfinish=()=>o.remove()}}
-function route(){const h=location.hash.slice(1),b=h.match(/^bab(\d)$/)?.[1];show(!h?'depan':!me||h==='masuk'||h==='pemain'?'login':LARIAN[h.replace('lari-','')]&&h.startsWith('lari-')?'lari':LESSONS[h]?'lesson':Peta.BAB[b]?'laluan':'dunia')}
+function route(){const h=location.hash.slice(1),b=h.match(/^bab(\d)$/)?.[1];show(!h?'depan':!me||h==='masuk'||h==='pemain'?'login':LARIAN[h.replace('lari-','')]&&h.startsWith('lari-')?'lari':h==='ujian'?'ujian':LESSONS[h]?'lesson':Peta.BAB[b]?'laluan':'dunia')}
 addEventListener('hashchange',route);
 let rw=document.documentElement.clientWidth;addEventListener('resize',()=>{const w=document.documentElement.clientWidth;if(w!==rw){rw=w;if(view==='laluan')DRAW.laluan()}});
 if(db.players[db.cur])usePlayer(db.cur);

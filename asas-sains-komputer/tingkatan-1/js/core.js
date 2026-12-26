@@ -36,7 +36,7 @@ const ic=(d,x='')=>`<svg class="i" viewBox="0 0 24 24" fill="none" stroke="curre
 const CLOUD={ok:'Kemajuan dah disimpan',simpan:'Tengah simpan',tunggu:'Tengah simpan',gagal:'Belum dapat simpan. Akan cuba lagi',luar:'Belum log masuk'};
 function drawHud(){
  const h=$('#hud');h.hidden=!me;if(!me)return;const s=me.uid?(Awan.state||'luar'):'';
- const v=document.body.dataset.v,b=v==='lesson'?['Peta','bab'+(location.hash.match(/\d/)||[2])[0]]:v==='laluan'?['Dunia','peta']:['Depan',''];
+ const v=document.body.dataset.v,b=v==='ujian'?['Dunia','peta']:v==='lesson'?['Peta','bab'+(location.hash.match(/\d/)||[2])[0]]:v==='laluan'?['Dunia','peta']:['Depan',''];
  h.innerHTML=`<button id="back" aria-label="Balik ke ${b[0]}">${ic('<path d="M14 5l-7 7 7 7"/>')}<span class="t">${b[0]}</span></button>
  <button class="who" aria-label="Pemain: ${esc(me.n)}. Tukar pemain">${kelip()}<span>${esc(me.n)}</span></button>
  ${s?`<span id="cl" data-s="${s}" role="img" aria-label="${CLOUD[s]}" title="${CLOUD[s]}">${ic('<path d="M7 19a5 5 0 0 1-.5-9.900A6.500 6.500 0 0 1 19 10.500 4.300 4.300 0 0 1 18 19z"/>',s==='ok'?'<path d="M9 14l2 2 4-4"/>':s==='gagal'||s==='luar'?'<path d="M12 11v3M12 16.500v.1"/>':'')}</span>`:''}

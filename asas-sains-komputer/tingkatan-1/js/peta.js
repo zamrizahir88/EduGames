@@ -23,7 +23,8 @@ const name=id=>{if(id[0]==='C')return['Cabaran Bab '+id[1],LESSONS[id].title];co
 let last={};
 
 function dunia(){
- $('#map').innerHTML=`<h1>Pilih dunia</h1><p class="lead">Raja Pepijat dah rosakkan komputer. Baiki satu dunia demi satu!</p><div class="worlds">${LANDS.map((l,i)=>{const b=i+1,on=BAB[b],n=on?doneN(b):0,N=l.s.length+1;return`<button class="world ${on?'on':'off'}" data-b="${b}"><span class="cip" style="--b:${l.bg}"><svg viewBox="-30 -6 380 212" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${ART[i]}<path d="M-200 200h800v10h-800z" fill="#0004"/></svg></span><span class="tx"><strong>${l.n}</strong><small>${l.t}</small><span class="pb">${on?`<i><b style="width:${n/N*100}%"></b></i>${n} / ${N}`:'Akan datang'}</span></span></button>`}).join('')}</div>`;
+ $('#map').innerHTML=`<h1>Pilih dunia</h1><p class="lead">Raja Pepijat dah rosakkan komputer. Baiki satu dunia demi satu!</p><div class="worlds">${LANDS.map((l,i)=>{const b=i+1,on=BAB[b],n=on?doneN(b):0,N=l.s.length+1;return`<button class="world ${on?'on':'off'}" data-b="${b}"><span class="cip" style="--b:${l.bg}"><svg viewBox="-30 -6 380 212" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${ART[i]}<path d="M-200 200h800v10h-800z" fill="#0004"/></svg></span><span class="tx"><strong>${l.n}</strong><small>${l.t}</small><span class="pb">${on?`<i><b style="width:${n/N*100}%"></b></i>${n} / ${N}`:'Akan datang'}</span></span></button>`}).join('')}</div>${Ujian.kad()}`;
+ $('#uj-kad').onclick=()=>{beep(523,784);location.hash='ujian'};
  $$('.world').forEach(w=>w.onclick=()=>{const b=w.dataset.b;if(BAB[b]){beep(523,784);location.hash='bab'+b}else{beep(220);w.classList.remove('nudge');void w.offsetWidth;w.classList.add('nudge');toast(`${LANDS[b-1].n} belum siap lagi. Jom main di kem yang dah menyala dulu!`)}})}
 
 function laluan(b){
