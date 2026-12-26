@@ -48,7 +48,7 @@ function drawHud(){
  $('#back').onclick=()=>location.hash=b[1];$('.who').onclick=()=>location.hash='masuk'}
 function countUp(){const el=$('#ptn');if(!el)return;const from=shown,to=me.p,t0=performance.now(),run=t=>{const k=calm?1:Math.min(1,(t-t0)/450);shown=Math.round(from+(to-from)*k);const e=$('#ptn');if(e)e.textContent=shown;if(k<1&&me)requestAnimationFrame(run)};requestAnimationFrame(run);const p=$('#pts');p.classList.remove('bump');void p.offsetWidth;p.classList.add('bump');beep(880,1175)}
 
-/* mata: id = sekali sahaja, null = boleh kutip setiap kali */
+/* mata: setiap id dibayar sekali sahaja, jadi ulang main tak boleh kumpul mata tanpa had */
 function award(les,id,n,el){
  const L=prog(les);if(id){if(L.got.includes(id))return 0;L.got.push(id)}
  me.p+=n;save();

@@ -7,9 +7,10 @@ function susun(A){let x=-4,g=-4,gc=0,rahsia;const T0=()=>A.tanah(g,x),
   jalan(w=7,o={}){const a=x;x+=w;if(o.gerai!==0)A.hias('gerai',a+w/2,{c:gc++%3});if(o.pepijat)A.pepijat(a+w-1.5,a+1,a+w-.6);if(o.terbang)A.terbang(a+w-2,5.6,a+.5,a+w-1);if(o.papan)A.papan(a+1.6,2.6,...o.papan);if(o.hati)A.hati(a+w-1,8);A.lengkung(a+w/2-1.4,o.terbang?8:6.9,4,.9,o.terbang?0:.7);tanda('jalan',a)},
   poster(){rahsia=satu(['1001','0110','1010','0101']);const a=x;x+=5;A.hias('poster',a+2.4,{kod:rahsia});tanda('jalan',a)},
   rahsia(){const a=x;x+=10.5;A.lampu({jenis:'corak',dari:a,hingga:a+9,corak:rahsia,di:[1.6,3.4,5.2,7].map(i=>[a+i,5])});tanda('rahsia',a)},
-  blok(jenis,soalan,n,o={}){const a=x,d=[...Array(n)].map((_,i)=>[a+3+i*1.9,5]),p=a+3+n*1.9+2.2;const k=A.kump({jenis,soalan,di:o.di?.map(([i,y])=>[a+i,y])||d,dari:a+.4,hingga:p+.8,pagar:p});A.hias('tiang',a+1.6,{w:(n*1.9+1.6)*48});x=p+2.6;A.cek(p+1.7);tanda('blok',a,{k});
+  // o.besar: blok lebar untuk perkataan
+  blok(jenis,soalan,n,o={}){const a=x,J=o.besar?2.7:1.9,d=[...Array(n)].map((_,i)=>[a+3+i*J,5]),p=a+3+n*J+2.2;const k=A.kump({jenis,soalan,w:o.besar?120:0,di:o.di?.map(([i,y])=>[a+i,y])||d,dari:a+.4,hingga:p+.8,pagar:p});A.hias('tiang',a+1.6,{w:(n*J+1.6)*48});x=p+2.6;A.cek(p+1.7);tanda('blok',a,{k});
    if(o.titi){const b=x;A.jaring(b,b+n*2.4);lubang(n*2.4);A.titi(b,2.4,n,k);A.baris(b+1.2,8,n,2.4);tanda('titi',b);x+=1.5}return k},
-  pijak(q){x+=1.5;const a=x;A.jaring(a,a+10.4);lubang(10.4);const k=A.baca({dari:a-2.4,hingga:x+2.2,betul:q.betul,pilih:mix([q.betul,...q.lain]),di:[[a+1.2,8],[a+4.3,7.4],[a+7.4,8]],pagar:x+2,q});A.cahaya([a+2.2,6.9],[a+5.3,6.3],[a+8.4,6.9]);const s=a;x+=4.6;A.cek(x-1.2);tanda('pijak',s,{k})},
+  pijak(q){x+=1.5;const a=x,w=[q.betul,...q.lain].some(t=>String(t).length>7)?2.6:2,z=(w-2)/2;A.jaring(a,a+10.4);lubang(10.4);const k=A.baca({dari:a-2.4,hingga:x+2.2,betul:q.betul,pilih:mix([q.betul,...q.lain]),w,di:[[a+1.2-z,8],[a+4.3-z,7.4],[a+7.4-z,8]],pagar:x+2,q});A.cahaya([a+2.2,6.9],[a+5.3,6.3],[a+8.4,6.9]);const s=a;x+=4.6;A.cek(x-1.2);tanda('pijak',s,{k})},
   // halangan
   para(){const a=x;lubang(13);A.para(a+1.4,7.6,2);A.para(a+4.6,6.4,2);A.cahaya([a+2.4,6.8],[a+5.6,5.6]);A.lengkung(a+7.4,6.6,5,.95,.4);tanda('para',a);x+=1.5},
   gerak(){const a=x;lubang(11.2);A.para(a+.6,8,2.2,{ke:[a+3.6,7]});A.para(a+5.6,6.6,2.2,{ke:[a+8.4,7.6],fasa:2});A.cahaya([a+2,6.4],[a+4,5.6],[a+7,5],[a+9.4,5.8]);tanda('gerak',a);x+=1.5},
@@ -21,7 +22,10 @@ function susun(A){let x=-4,g=-4,gc=0,rahsia;const T0=()=>A.tanah(g,x),
   angin(){const a=x;lubang(17);A.kipas(a+.6,a+16.4);A.para(a+7.4,7.4,2.2);A.baris(a+2.4,4.4,4,1.2);A.baris(a+11,4.4,4,1.2);A.papan(a-1.6,3.4,'Tahan lompat,','angin tolong angkat');tanda('angin',a);x+=1.5},
   tali(v=-95){const a=x;T0();x+=9;A.belt(a,x,v);g=x;A.baris(a+1.5,8,4,1.8);tanda('jalan',a);x+=1},
   percik(){const a=x;x+=9;A.percik(a+2.6);A.percik(a+6.2,1.5);A.cahaya([a+2.6,6.6],[a+4.4,8],[a+6.2,6.6]);tanda('percik',a)},
-  akhir(jenis,soalan,n,o={}){A.hati(x+.8,8);const a=x,d=[...Array(n)].map((_,i)=>[a+3+i*1.9,5]),m=a+3+Math.max(n*1.9,o.lebar||0)+.8,p=m+7.6;A.cek(a+.2);const k=A.kump({jenis,soalan,di:o.di?.map(([i,y])=>[a+i,y])||d,dari:a+.4,hingga:p+1,pagar:p,akhir:true,medan:m});A.hias('tiang',a+2,{w:(m-a-2)*48});A.pepijat(p-3,m,p-.2);A.hias('menara',p+5,{y:5});A.raja(p+5,5);x=p+9;T0();A.hujung(p+5);tanda('akhir',a,{k})}};
+  akhir(jenis,soalan,n,o={}){A.hati(x+.8,8);const a=x,J=o.besar?2.7:1.9,d=[...Array(n)].map((_,i)=>[a+3+i*J,5]),m=a+3+Math.max(n*J,o.lebar||0)+.8,p=m+7.6;A.cek(a+.2);const k=A.kump({jenis,soalan,w:o.besar?120:0,di:o.di?.map(([i,y])=>[a+i,y])||d,dari:a+.4,hingga:p+1,pagar:p,akhir:true,medan:m});A.hias('tiang',a+2,{w:(m-a-2)*48});A.pepijat(p-3,m,p-.2);A.hias('menara',p+5,{y:5});A.raja(p+5,5);x=p+9;T0();A.hujung(p+5);tanda('akhir',a,{k})},
+  // arena bos: setiap fasa {jenis,soal,n,di,kuasa,rehat,ejek}. Blok di tengah, zon lapang di kanan, suis di hujung
+  arena(fasa,kata,latar){const a=x,p=a+22;A.hati(x-1.4,8);A.cek(a+.6);const ks=fasa.map((f,i)=>A.kump({jenis:f.jenis,soalan:[f.soal],w:f.w,di:f.di?.map(([i,y])=>[a+i,y])||[...Array(f.n)].map((_,j)=>[a+4.6+(5-f.n)*.95+j*1.9,5]),dari:a+.4,hingga:p+1,pagar:p,akhir:true,bos:i}));
+   ks.forEach((k,i)=>{k.jum=fasa.length;k.ke=i+1});A.bos({a,zon:[15,21.6],ks,fasa,kata,latar});A.hias('menara',p+5,{y:5});x=p+9;T0();A.hujung(p+5);tanda('arena',a,{k:ks[0]})}};
  return K}
 
 /* ---------- pembina soalan ---------- */
@@ -177,3 +181,21 @@ LARIAN['2.2.6']={
   K.pijak(soalPijak(`${S_('1 KB')} = berapa bait?`,'1024',['1000','8'],'Hampir 1000, tapi bukan 1000. Guna gandaan 2.','1 KB = 1024 bait.','2 didarab dengan 2 sepuluh kali.'));
   K.pegas();K.jalan(7,{pepijat:1});K.rahsia();K.pijak(soalPijak(`Tukar ${S_('KB ke MB')}. Buat apa dengan 1024?`,'Bahagi',['Darab','Tambah'],'MB lebih besar, jadi nombornya mesti jadi kecil.','Naik ke unit besar, bahagi 1024.','Nombornya mengecil bila dibahagi.'));
   K.lif();K.gerak();K.akhir('urut',[kotakS(),kotakS(),kotakS()],4)}};
+
+/* ---------- Cabaran Bab 2: lawan Raja Pepijat ---------- */
+LARIAN.C2={
+ kisah:'<h2>Lawan Raja Pepijat</h2><p>Dia dah padamkan Roda Pasar Malam! Jawab soalan untuk <b>pecahkan perisai</b>, lepas tu <b>lompat atas kepala dia</b>. Lima perisai semuanya.</p>',
+ ingat:'<b>Bab 2 dalam satu ayat:</b> nombor, huruf, gambar dan bunyi, semuanya disimpan dalam komputer sebagai 0 dan 1.',
+ menang:'Roda Pasar Malam menyala semula!',pergi:'Tak guna! Jumpa kau di dunia lain!',
+ tema:{langit:['#1a0626','#5a1440','#d8463e'],tanah:['#5a1f4a','#260c24','#ff5c8a','#40163a'],k0:['#2c0c34','#36103c','#260a2e'],k1:['#8a2f7a','#9a3d86','#7a286c'],kaki:'#1c0820'},
+ bina(A){const K=susun(A),n=satu([10,11,13,14]),t=pasang(3,6,1,3,bawa)[0],k=pasang(4,7,1,3,perluPinjam)[0],w=satu(['KEM','API','BAS','PEN','JAM','TEH']),u=satu([['5 bit','1 bait','2 KB','1 MB'],['9 bait','5 KB','2 MB','1 GB'],['8 KB','3 MB','2 GB','1 TB']]);
+  const lajur=satu([{soal:soalTambah(...t),n:2},{soal:soalTolak(...k),n:3}]),tetap=satu([{soal:rakam(satu([160,256])),n:3},{soal:cetak('Gambar laman web',60,240,8),n:2},{soal:cetak('Ikon penuh warna',10,60,24),n:2}]);
+  K.mula('RAJA PEPIJAT','#ff5c8a',['Dia tunggu','di hujung sana']);K.jalan(7,{pepijat:1});K.pijak(soalPijak('Mana simpan <strong>bunyi</strong>?','WAV',['GIF','BMP'],'Yang tu format gambar.','WAV simpan bunyi tanpa dimampat.','GIF dan BMP dua-dua untuk gambar.'));
+  K.poster();K.ombak();K.jalan(6,{terbang:1});K.rahsia();K.kelip();K.jalan(6,{gerai:0});
+  K.arena([
+   {jenis:'pola',soal:soalNilai(n,4),n:4,kuasa:['anak'],rehat:7,ejek:'Berani kau masuk! Anak-anak, serang!'},
+   {jenis:'lajur',...lajur,kuasa:['hujan','anak'],rehat:6.5,hujan:2,ejek:'Rasakan hujan bit rosak aku!'},
+   {jenis:'urut',soal:soalUrut('Pukul dari paling kecil',u,'Tengok unitnya dulu: bit, bait, KB, MB, GB, TB.',u.join(', ')+'.'),n:4,kuasa:['hentak','hujan'],rehat:6,hujan:2,ejek:'Aku hentak sampai bergegar!'},
+   {jenis:'kutip',soal:{kata:w,huruf:[...w,...mix([...'ABEKMOST'].filter(c=>!w.includes(c))).slice(0,1)],soal:'Cari huruf',tanda:'ASCII',kenapa:`Perkataannya ${w}!`},n:4,di:[[5.6,6.3],[7.8,5.3],[10,6.3],[12.2,5.3]],kuasa:['gelap','hujan'],rehat:6.5,hujan:2,ejek:'Aku padamkan semua lampu!'},
+   {jenis:'pusing',...tetap,kuasa:['hentak','hujan','anak'],rehat:5.2,hujan:3,ejek:'Cukup! Ini semua kuasa aku!'}],
+   {kena:'Kena! Roda dah menyala sikit.',suis:'Raja Pepijat dah kalah! Lari ke suis dan hidupkan roda!'})}};

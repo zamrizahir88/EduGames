@@ -1,6 +1,10 @@
 // Enjin pelajaran: aliran Cuba dulu > Nota > Latihan > Kuiz, dan semua jenis soalan
 const main=$('main'),LESSONS={};let LES='',D=null,missed=false;
 const lesson=(id,d)=>LESSONS[id]=d;
+// semua pelajaran satu bab ikut turutan, cabaran di hujung
+const babIds=b=>Object.keys(LESSONS).filter(k=>k.match(/\d/)[0]===String(b));
+// kuiz cabaran: n soalan campuran, setiap khemah mesti ada, elak soalan sama
+function campur(b,n=15){const ids=babIds(b).filter(k=>k[0]!=='C'),one=id=>{const q=mix(LESSONS[id].quiz())[0];q.les=id;return q},out=ids.map(one);let g=[];while(out.length<n){if(!g.length)g=mix(ids);const id=g.pop();let q,c=0;do q=one(id);while(++c<20&&out.some(x=>x.t===q.t));out.push(q)}return mix(out)}
 const bin=(n,l=1)=>n.toString(2).padStart(l,'0');
 const vals=l=>Array.from({length:l},(_,i)=>2**(l-1-i));
 const parts=n=>vals(12).filter(v=>n&v);
@@ -8,8 +12,10 @@ const working=n=>`${parts(n).join(' + ')} = <b>${n}</b>`;
 const fmt=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'\u00a0');
 const b2=s=>`<b>${s}</b><sub>2</sub>`;
 const some=(pool,n)=>mix(pool).slice(0,n).map(f=>f());
-const talk=t=>`<div class="talk">${kelip()}<div class="bubble" aria-live="polite">${t}</div></div>`;
-function say(t,mood=''){const b=$('.bubble',main),k=$('.kelip',main);b.innerHTML=t;b.className='bubble '+(mood==='yay'?'good':mood==='oops'?'bad':'');k.classList.remove('yay','oops');void k.getBoundingClientRect();if(mood)k.classList.add(mood);const rb=$('.robo',k);rb.dataset.pose=mood==='yay'?'win':mood==='oops'?'hurt':'idle';if(mood)setTimeout(()=>rb.dataset.pose='idle',1500);if(mood==='yay')yay();if(mood==='oops'){missed=true;oops()}
+const talk=t=>`<div class="talk">${kelip()}<div class="cakap"><div class="bubble">${t}</div><div class="balas" aria-live="polite"></div></div></div>`;
+// balasan duduk di bawah soalan. Soalan dalam .bubble tak pernah diganti
+function balas(t,c=''){const e=$('.balas',main);e.innerHTML=t;e.className='balas '+c;return e}
+function say(t,mood=''){const b=$('.bubble',main),k=$('.kelip',main);balas(t,mood==='yay'?'good':mood==='oops'?'bad':'');k.classList.remove('yay','oops');void k.getBoundingClientRect();if(mood)k.classList.add(mood);const rb=$('.robo',k);rb.dataset.pose=mood==='yay'?'win':mood==='oops'?'hurt':'idle';if(mood)setTimeout(()=>rb.dataset.pose='idle',1500);if(mood==='yay')yay();if(mood==='oops'){missed=true;oops()}
  const y=b.getBoundingClientRect().top;if(mood&&y<70)scrollBy({top:y-90,behavior:calm?'auto':'smooth'})}
 const bulbHTML=(v,on,o={})=>`<button class="bulb ${on?'on':''}" data-v="${v}" ${o.lock?'disabled':''} aria-pressed="${!!on}" aria-label="Mentol ${o.hide?'':v}"><span class="hang"><span class="cord"></span><svg viewBox="0 0 60 84"><circle class="halo" cx="30" cy="48" r="58" fill="url(#gHalo)"/><path d="M20 16h20c0 10 16 14 16 34a26 26 0 0 1-52 0c0-20 16-24 16-34z" fill="url(#gOff)"/><path class="lit" d="M20 16h20c0 10 16 14 16 34a26 26 0 0 1-52 0c0-20 16-24 16-34z" fill="url(#gOn)"/><path class="fil" d="M25 20v16l-4 12 5-7 4 9 4-9 5 7-4-12V20"/><path d="M13 45q1-10 9-15" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".65"/><rect x="18" y="0" width="24" height="19" rx="4" fill="url(#gMetal)"/><path d="M18 6h24M18 12h24" stroke="#17113b" stroke-width="2" opacity=".5"/></svg></span>${o.hide?'':`<span class="val">${v}</span>`}${o.dig?`<span class="dig">${on?1:0}</span>`:''}</button>`;
 const bulbs=(vs,n,o)=>`<div class="bulbs">${vs.map(v=>bulbHTML(v,n&v,o)).join('')}</div>`;
@@ -42,22 +48,24 @@ function practice(i){const N=D.practice.length,q=D.practice[i]();let miss=0;
  $('#n').onclick=()=>i<N-1?practice(i+1):stageTo(3)}
 
 /* kuiz */
-let qs,qi,marks,streak;
-function startQuiz(){qs=D.quiz();qi=0;streak=0;marks=[];if(D.boss)D.board();ask()}
+let qs,qi,marks,streak,baruQ;
+function startQuiz(){qs=D.quiz();qi=0;streak=0;marks=[];baruQ=0;if(D.boss)D.board();ask()}
 const qbox=()=>D.boss?$('#q'):main;
 function ask(){const q=qs[qi],N=qs.length;
  qbox().innerHTML=(D.boss?'':`<div class="dots" role="img" aria-label="Soalan ${qi+1} daripada ${N}">${qs.map((_,i)=>`<i class="${i===qi?'now':marks[i]===undefined?'':marks[i]?'y':'n'}"></i>`).join('')}</div>`)+talk(q.t)+q.h+`<div class="row end"><span class="small">Soalan ${qi+1} / ${N}</span><button class="btn go" id="n" disabled>${qi<N-1?'Seterusnya':'Tengok bintang'}</button></div>`;
  q.w((good,g)=>{if(good===null)return say(g);if(marks[qi]!==undefined)return;marks[qi]=good;lock();if(!good)q.reveal?.();streak=good?streak+1:0;let why=q.why;const el=$('.right',main)||$('#n');
-  if(good){const x=streak>2?5:0;if(x)why+=` <b>${streak} betul berturut-turut, bonus +5!</b>`;award(LES,null,10+x,el);sparks(el)}
+  if(good){ // jawapan betul ke-c dibayar sekali sahaja: ulang kuiz cuma dapat mata bila skor lebih tinggi
+   const L=prog(LES),c=marks.filter(Boolean).length,a=L.got.includes('q'+c)?0:10,x=streak>2&&!L.got.includes('b'+c)?5:0;if(streak>2)why+=` <b>${streak} betul berturut-turut${x?', bonus +5':''}!</b>`;if(a)L.got.push('q'+c);if(x)L.got.push('b'+c);if(a+x){award(LES,null,a+x,el);baruQ+=a+x}sparks(el)}
   say((good?mix(['Padu!','Betul!','Terbaik!'])[0]:'Tak apa, jom tengok.')+' '+why,good?'yay':'oops');$('#n').disabled=false;if(D.boss)D.light(qi,good);else $$('.dots i')[qi].className=good?'y':'n'});
  $('#n').onclick=()=>{qi++;qi<N?ask():result()}}
+const mataQ=()=>baruQ?` Kuiz tadi: <b>+${baruQ}</b>.`:c0()?(prog(LES).got.includes('q'+qs.length)?' Semua mata kuiz ni dah dikutip.':' Mata untuk skor ni dah dikutip. Pecahkan rekod untuk dapat lagi.'):'',c0=()=>marks.some(Boolean);
 const starRow=s=>`<div class="stars" role="img" aria-label="${s} daripada 3 bintang">${[0,1,2].map(i=>`<svg class="${i<s?'got':''}" style="animation-delay:${.3+i*.3}s" viewBox="0 0 100 96">${STAR}</svg>`).join('')}</div>`;
 function result(){
  const c=marks.filter(Boolean).length,s=D.boss?(c>12?3:c>9?2:c>6?1:0):c===5?3:c>=3?2:c?1:0,L=prog(LES);L.st=Math.max(L.st,s);if(s)L.done=true;finish(3);
  if(D.boss)return D.end(c,s,L);
- const ids=Object.keys(LESSONS),next=ids[ids.indexOf(LES)+1],nm=esc(me.n);
+ const ids=babIds(LES.match(/\d/)[0]),next=ids[ids.indexOf(LES)+1],nm=esc(me.n);
  main.innerHTML=talk([`Tak apa ${nm}, semua orang pernah gelap dulu. Ulang nota kejap, lepas tu cuba lagi.`,`Unggun api khemah ni dah menyala, ${nm}! Cuba lagi untuk tambah bintang.`,`Terang betul, ${nm}! Sikit je lagi nak penuh.`,`Fuh ${nm}, ${D.win}`][s])+
- `<div class="big">${c} daripada 5 betul</div>${starRow(s)}<p class="small">Mata kau sekarang: <b>${me.p}</b>. Rekod khemah ni: ${L.st} bintang.</p><div class="row">${LARIAN[LES]?`<a class="btn go" style="text-decoration:none" href="#lari-${LES}">Main Larian Kelip</a>`:''}${s&&next?'<button class="btn go" id="nx">Khemah seterusnya</button>':''}<button class="btn ${s&&next?'alt':'go'}" id="m">Peta kembara</button><button class="btn alt" id="r">Main lagi, soalan baru</button><button class="btn alt" id="v">Nota semula</button></div>`;
+ `<div class="big">${c} daripada 5 betul</div>${starRow(s)}<p class="small">Mata kau sekarang: <b>${me.p}</b>. Rekod khemah ni: ${L.st} bintang.${mataQ()}</p><div class="row">${LARIAN[LES]?`<a class="btn go" style="text-decoration:none" href="#lari-${LES}">Main Larian Kelip</a>`:''}${s&&next?'<button class="btn go" id="nx">Khemah seterusnya</button>':''}<button class="btn ${s&&next?'alt':'go'}" id="m">Peta kembara</button><button class="btn alt" id="r">Main lagi, soalan baru</button><button class="btn alt" id="v">Nota semula</button></div>`;
  if(s)yay();if(s===3)fireworks();if($('#nx'))$('#nx').onclick=()=>location.hash=next;$('#m').onclick=()=>location.hash='bab'+LES[0];$('#r').onclick=()=>stageTo(3);$('#v').onclick=()=>stageTo(1)}
 
 /* jenis soalan: setiap satu pulangkan {t,h,w(submit),reveal,why,hint}. submit(betul, jawapan); submit(null,mesej) = belum lengkap */
